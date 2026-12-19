@@ -69,7 +69,7 @@ async function captureCleanClips(clipDir) {
 
   const browser = await launchHeadlessBrowser();
   try {
-    const concurrency = 4;
+    const concurrency = Math.max(1, Number(process.env.EXPLAINER_TRAILER_CONCURRENCY) || 4);
     for (let i = 0; i < specs16.length; i += concurrency) {
       const batch = specs16.slice(i, i + concurrency);
       await Promise.all(

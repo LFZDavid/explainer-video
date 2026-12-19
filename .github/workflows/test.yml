@@ -11,6 +11,9 @@ jobs:
       # core/render/browser.mjs honours CHROME_PATH and falls back to
       # /usr/bin/google-chrome / google-chrome-stable candidates.
       CHROME_PATH: /usr/bin/google-chrome
+      EXPLAINER_READY_TIMEOUT_MS: "90000"
+      EXPLAINER_READCHECK_READY_TIMEOUT_MS: "60000"
+      EXPLAINER_TRAILER_CONCURRENCY: "2"
     steps:
       - uses: actions/checkout@v4
 

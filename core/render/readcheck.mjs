@@ -28,6 +28,11 @@ function overlapMetrics(a, b) {
   return inter / Math.min(areaA, areaB);
 }
 
+function envPositiveInt(name, fallback) {
+  const value = Number(process.env[name]);
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
 export async function runReadcheck({
   target,
   aspects = ["16:9", "9:16"],
@@ -57,9 +62,12 @@ export async function runReadcheck({
 
       const extraQ = resolved.extraQuery ? `&${resolved.extraQuery}` : "";
       const url = `${srv.baseUrl}${resolved.urlPath}?aspect=${encodeURIComponent(aspect)}&capture=1${extraQ}`;
-      await page.goto(url, { waitUntil: "networkidle", timeout: 25000 });
+      await page.goto(url, {
+        waitUntil: "networkidle",
+        timeout: envPositiveInt("EXPLAINER_GOTO_TIMEOUT_MS", 25000),
+      });
       await page.waitForFunction(() => window.READY === true && typeof window.__EXPLAINER_READCHECK__ === "function", null, {
-        timeout: 12000,
+        timeout: envPositiveInt("EXPLAINER_READCHECK_READY_TIMEOUT_MS", 12000),
       });
 
       const dur = await page.evaluate(() => window.DUR || 12);

@@ -11,6 +11,11 @@ import { spawn, execFileSync } from "node:child_process";
 import { startStaticServer, REPO_ROOT, isDirectCliRun, resolvePythonBin } from "./server.mjs";
 import { launchHeadlessBrowser, resolveTargetUrl } from "./browser.mjs";
 
+function envPositiveInt(name, fallback) {
+  const value = Number(process.env[name]);
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
 export async function renderExplainer({
   target,
   aspect = "16:9",
@@ -56,10 +61,13 @@ export async function renderExplainer({
     });
     const extraQ = resolved.extraQuery ? `&${resolved.extraQuery}` : "";
     const fullUrl = `${srv.baseUrl}${resolved.urlPath}?aspect=${encodeURIComponent(normAspect)}&capture=1${extraQ}`;
-    await page.goto(fullUrl, { waitUntil: "networkidle", timeout: 30000 });
+    await page.goto(fullUrl, {
+      waitUntil: "networkidle",
+      timeout: envPositiveInt("EXPLAINER_GOTO_TIMEOUT_MS", 30000),
+    });
     try {
       await page.waitForFunction(() => window.READY === true && typeof window.seekTo === "function", null, {
-        timeout: 15000,
+        timeout: envPositiveInt("EXPLAINER_READY_TIMEOUT_MS", 15000),
       });
     } catch (err) {
       const detail = pageErrors.length ? `; page errors: ${pageErrors.join("; ")}` : "";
