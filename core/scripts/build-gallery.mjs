@@ -1594,7 +1594,7 @@ ${hreflangs}
         titleZh: "100+ YouTube 爆款频道纯代码复刻官方宣传片",
         demoTitleEn: "${styleCount} Pure-Code Motion Worlds",
         demoTitleZh: "${styleCount} 款纯代码动态影像引擎",
-        styleMd: "# Official 100+ YouTube Styles Launch Trailer\\n\\n40s studio-synced 102.86 BPM launch film: 3D Coverflow over 100+ waterfall -> interactive YouTube creator playlist + live 1-Prompt bar -> 100+ 3D ribbon wall finale (-14.01 LUFS).\\n\\nInstall Skill via skills.sh:\\n  npx skills add LFZDavid/explainer-video",
+        styleMd: "# Official 100+ YouTube Styles Launch Trailer\\n\\n24s studio-synced 128 BPM launch film: 3D Coverflow over 100+ waterfall -> interactive YouTube creator playlist + live 1-Prompt bar -> 100+ 3D ribbon wall finale (-14.01 LUFS).\\n\\nInstall Skill via skills.sh:\\n  npx skills add LFZDavid/explainer-video",
       };
       state.mp4Url = "./trailer/launch-trailer-16x9.mp4";
       const mp4Btn = document.getElementById("m-mp4");

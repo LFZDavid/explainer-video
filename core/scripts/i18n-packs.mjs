@@ -35,7 +35,7 @@ export const SITE_PACKS = {
     copyPrompt: "Copy prompt",
     copied: "Copied",
     inspect: "Expand",
-    trailerPill: "▶ 40s Trailer",
+    trailerPill: "▶ 24s Trailer",
     soundOn: "Sound On",
     soundOff: "Muted",
     stations: {
@@ -49,7 +49,7 @@ export const SITE_PACKS = {
       "08-creative-brand": "Cinema & Visual Craft",
     },
     showcase: {
-      trailer: "▶ 40s Trailer",
+      trailer: "▶ 24s Trailer",
       "wealth-scale-skyscraper": "1.3km Wealth Tower",
       "vox-halftone": "Vox Maps",
       "domino-chain-3d": "Desert Dominoes",
@@ -77,7 +77,7 @@ export const SITE_PACKS = {
     copyPrompt: "复制提示词",
     copied: "已复制",
     inspect: "全屏预览",
-    trailerPill: "▶ 40s 预告大片",
+    trailerPill: "▶ 24s 预告大片",
     soundOn: "开启声音",
     soundOff: "已静音",
     stations: {
@@ -91,7 +91,7 @@ export const SITE_PACKS = {
       "08-creative-brand": "先锋视觉与电影质感",
     },
     showcase: {
-      trailer: "▶ 40s 预告大片",
+      trailer: "▶ 24s 预告大片",
       "wealth-scale-skyscraper": "百亿穿云高塔",
       "vox-halftone": "Vox 新闻地图",
       "domino-chain-3d": "沙漠巨石骨牌",
@@ -119,7 +119,7 @@ export const SITE_PACKS = {
     copyPrompt: "プロンプトをコピー",
     copied: "コピー完了",
     inspect: "拡大表示",
-    trailerPill: "▶ 40秒トレーラー",
+    trailerPill: "▶ 24秒トレーラー",
     soundOn: "音声オン",
     soundOff: "ミュート中",
     stations: {
@@ -133,7 +133,7 @@ export const SITE_PACKS = {
       "08-creative-brand": "シネマ・ビジュアル表現",
     },
     showcase: {
-      trailer: "▶ 40秒トレーラー",
+      trailer: "▶ 24秒トレーラー",
       "wealth-scale-skyscraper": "1.3km 資産タワー",
       "vox-halftone": "Vox の地図",
       "domino-chain-3d": "砂漠のドミノ連鎖",
@@ -161,7 +161,7 @@ export const SITE_PACKS = {
     copyPrompt: "프롬프트 복사",
     copied: "복사됨",
     inspect: "크게 보기",
-    trailerPill: "▶ 40초 트레일러",
+    trailerPill: "▶ 24초 트레일러",
     soundOn: "소리 켜기",
     soundOff: "음소거",
     stations: {
@@ -175,7 +175,7 @@ export const SITE_PACKS = {
       "08-creative-brand": "시네마틱 · 비주얼 아트",
     },
     showcase: {
-      trailer: "▶ 40초 트레일러",
+      trailer: "▶ 24초 트레일러",
       "wealth-scale-skyscraper": "1.3km 자산 타워",
       "vox-halftone": "Vox 지도",
       "domino-chain-3d": "사막 도미노 체인",
@@ -203,7 +203,7 @@ export const SITE_PACKS = {
     copyPrompt: "Copier le prompt",
     copied: "Copié",
     inspect: "Agrandir",
-    trailerPill: "▶ Bande-annonce 40s",
+    trailerPill: "▶ Bande-annonce 24s",
     soundOn: "Son activé",
     soundOff: "Muet",
     stations: {
@@ -217,7 +217,7 @@ export const SITE_PACKS = {
       "08-creative-brand": "Cinéma & Direction Art",
     },
     showcase: {
-      trailer: "▶ Bande-annonce 40s",
+      trailer: "▶ Bande-annonce 24s",
       "wealth-scale-skyscraper": "Tour de Richesse 1,3km",
       "vox-halftone": "Cartes Vox",
       "domino-chain-3d": "Dominos du Désert",
@@ -245,7 +245,7 @@ export const SITE_PACKS = {
     copyPrompt: "Copiar prompt",
     copied: "Copiado",
     inspect: "Expandir",
-    trailerPill: "▶ Trailer 40s",
+    trailerPill: "▶ Trailer 24s",
     soundOn: "Ativar som",
     soundOff: "Sem som",
     stations: {
@@ -259,7 +259,7 @@ export const SITE_PACKS = {
       "08-creative-brand": "Cinema & Arte Visual",
     },
     showcase: {
-      trailer: "▶ Trailer 40s",
+      trailer: "▶ Trailer 24s",
       "wealth-scale-skyscraper": "Torre de 1,3km",
       "vox-halftone": "Mapas da Vox",
       "domino-chain-3d": "Dominós no Deserto",
@@ -287,7 +287,7 @@ export const SITE_PACKS = {
     copyPrompt: "İstemi kopyala",
     copied: "Kopyalandı",
     inspect: "Büyüt",
-    trailerPill: "▶ 40sn Fragman",
+    trailerPill: "▶ 24sn Fragman",
     soundOn: "Sesi Aç",
     soundOff: "Sessiz",
     stations: {
@@ -301,7 +301,7 @@ export const SITE_PACKS = {
       "08-creative-brand": "Sinema & Görsel Sanat",
     },
     showcase: {
-      trailer: "▶ 40sn Fragman",
+      trailer: "▶ 24sn Fragman",
       "wealth-scale-skyscraper": "1.3km Servet Kulesi",
       "vox-halftone": "Vox Haritaları",
       "domino-chain-3d": "Çöl Dominoları",
@@ -329,7 +329,7 @@ export const SITE_PACKS = {
     copyPrompt: "Salin prompt",
     copied: "Tersalin",
     inspect: "Perbesar",
-    trailerPill: "▶ Trailer 40dtk",
+    trailerPill: "▶ Trailer 24dtk",
     soundOn: "Suara Aktif",
     soundOff: "Bisu",
     stations: {
@@ -343,7 +343,7 @@ export const SITE_PACKS = {
       "08-creative-brand": "Sinema & Seni Visual",
     },
     showcase: {
-      trailer: "▶ Trailer 40dtk",
+      trailer: "▶ Trailer 24dtk",
       "wealth-scale-skyscraper": "Menara Kekayaan 1,3km",
       "vox-halftone": "Peta Vox",
       "domino-chain-3d": "Domino Gurun",
@@ -371,7 +371,7 @@ export const SITE_PACKS = {
     copyPrompt: "Copiar prompt",
     copied: "Copiado",
     inspect: "Ampliar",
-    trailerPill: "▶ Tráiler 40s",
+    trailerPill: "▶ Tráiler 24s",
     soundOn: "Activar sonido",
     soundOff: "Silenciado",
     stations: {
@@ -385,7 +385,7 @@ export const SITE_PACKS = {
       "08-creative-brand": "Cine y Arte Visual",
     },
     showcase: {
-      trailer: "▶ Tráiler 40s",
+      trailer: "▶ Tráiler 24s",
       "wealth-scale-skyscraper": "Torre de 1,3km",
       "vox-halftone": "Mapas de Vox",
       "domino-chain-3d": "Dominós del Desierto",

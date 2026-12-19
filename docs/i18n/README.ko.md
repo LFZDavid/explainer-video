@@ -141,6 +141,56 @@ Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO, Branch Education 등의 스타일�
 
 Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** — no paid image or video API keys needed.
 
+### Prerequisites
+
+- **Node.js ≥ 20** — ESM CLI, `playwright-core`, `three`.
+- **Chrome or Chromium** — headless render engine (auto-detected; set `CHROME_PATH` to point to a specific binary).
+- **FFmpeg + ffprobe** — H.264 MP4 muxing and audio processing.
+- **Python 3** with **NumPy**, **SciPy**, and **Pillow** — procedural Foley/BGM synthesis and `-14 LUFS` mastering (`core/audio/synth_audio.py`, `core/audio/mix_master.py`).
+- **Optional: `edge-tts`** (`pip install edge-tts`) — free neural narration. Without it on Linux, `core/audio/tts_align.py` falls back to a **silent voiceover track** paced at natural reading speed: captions and timing cues are still generated, but the audio track itself is silent (bring your own recorded voiceover, or install `edge-tts`).
+
+### Local CLI Usage
+
+Run from a cloned repo after `npm install` (the package is not published on npm; use `node core/cli.mjs` or `npm link` to expose the `explainer-video-fork` bin):
+
+```bash
+# List all 132 deterministic styles
+node core/cli.mjs list
+
+# Render a style (unified CLI: full pipeline, readcheck QA + audio)
+node core/cli.mjs render vox-halftone --out out/video.mp4 --aspect 16:9
+node core/cli.mjs render vox-halftone --out out/video.mp4 --aspect both --voice
+
+# Shortcut without the `render` subcommand
+node core/cli.mjs vox-halftone --out out/video.mp4
+
+# One-command film build (voice on by default when narration exists)
+node core/build-film.mjs <style-id|path/to/demo/index.html> --out out/film.mp4 --aspect 16:9 --no-voice
+
+# Dual-aspect visual QA only
+node core/render/readcheck.mjs <style-id|path/to/demo/index.html> --aspect both
+
+# Interactive gallery / Explainer Studio
+node core/cli.mjs studio --port 4173
+# → http://127.0.0.1:4173/docs/index.html
+
+# Turn any GitHub repo (or current dir) into a 3D launch MP4
+node core/cli.mjs <owner/repo|https://github.com/owner/repo|.> --style macbook --aspect both --voice
+
+# 24s flagship launch trailer → out/showcase/launch-trailer-16x9.mp4
+npm run trailer
+
+# MCP server (catalog + studio tools only; no video rendering)
+npm run mcp
+node core/mcp/server.mjs
+```
+
+Notes:
+- `cli.mjs render --aspect both` exports both 16:9 and 9:16 (`<out>-16x9.mp4`, `<out>-9x16.mp4`). `build-film.mjs` renders one aspect per run.
+- On the unified `core/cli.mjs`, `--silent` and `--duration` short-circuit the full `build-film` pipeline and render raw video via `render-video.mjs` — no readcheck QA and no audio mix.
+- `--voice` enables neural TTS narration (optional `edge-tts`). Without `edge-tts` on Linux, the voiceover track is silent but timed with captions.
+- MCP tools: `list_explainer_styles`, `get_style_spec`, `open_explainer_studio` (catalog/studio discovery only, not video render).
+
 ### 1. 코딩 에이전트로 설치
 
 아래 메시지를 에이전트에게 전송하세요:

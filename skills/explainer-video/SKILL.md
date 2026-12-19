@@ -51,6 +51,8 @@ python3 "$EXPLAINER_ROOT/core/audio/tts_align.py" \
   --out-srt out/captions.srt
 ```
 
+> **Linux note:** if `edge-tts` is not installed, `tts_align.py` falls back to a timed **silent** voiceover track — captions and timing cues (`.srt` + JSON) are still generated, but the audio is silent. Install `edge-tts` (`pip install edge-tts`) for neural speech.
+
 ### Step 3 · Author Deterministic Scene HTML
 Create `<project>/index.html` importing from `/core/runtime/stage.js`, `/core/runtime/motion.js`, `/core/runtime/physical-world.js` (`createPhysicalWorld`, `PhysicalMaterials`, `drawMonumentType`, `drawPhysicalCaption`, `drawBoringCorporateSlide`, `drawPaperTearOverlay` — Three.js `ACESFilmicToneMapping` + `PCFSoftShadowMap` real cast shadows!), `/core/runtime/cinema.js`, `/core/runtime/cinema-fx.js`, `/core/runtime/primitives.js`, `/core/runtime/sketch-fx.js`, `/core/runtime/shaders.js`, and `/core/runtime/three-helpers.js`:
 - **Physical World Over Dashboards**: Follow `director-playbook.md` §0 — turn abstract ideas into lit 3D/spatial physical consequences (towers piercing clouds, draining glass tanks, desert monoliths, sunlit levers) rather than dark SaaS boxes of glowing rectangles. Alternate bright daylight/gallery worlds with dramatic dark scenes, and enforce a strict Type Budget (1 monumental phrase/number per beat, zero tiny badge clutter).
