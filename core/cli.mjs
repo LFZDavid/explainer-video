@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
  * explainer-video · bin/cli.mjs
- * Unified Developer CLI & Instant Repo-to-3D-Video Generator (`npx explainer-video ...`)
+ * Unified Developer CLI & Instant Repo-to-3D-Video Generator (`npx explainer-video-fork ...`)
  *
  * Examples:
- *   npx explainer-video vercel/ai
- *   npx explainer-video https://github.com/anthropics/claude-code --style github-3d-skyline
- *   npx explainer-video . --aspect both --voice
- *   npx explainer-video list
- *   npx explainer-video render blackhole-glsl --out out/blackhole.mp4
- *   npx explainer-video studio
+ *   npx explainer-video-fork vercel/ai
+ *   npx explainer-video-fork https://github.com/anthropics/claude-code --style github-3d-skyline
+ *   npx explainer-video-fork . --aspect both --voice
+ *   npx explainer-video-fork list
+ *   npx explainer-video-fork render blackhole-glsl --out out/blackhole.mp4
+ *   npx explainer-video-fork studio
  */
 
 import fs from "node:fs";
@@ -46,18 +46,18 @@ function printHelp() {
   ◆ explainer-video v${version} — 100+ YouTube 3D & animation styles + developer 3D launches in pure code
 
   INSTANT REPO / URL TO 3D LAUNCH VIDEO:
-    npx explainer-video <owner/repo>                    Turn any GitHub repo into a 3D launch MP4
-    npx explainer-video https://github.com/owner/repo   Full GitHub URL -> 1080p MP4 (-14 LUFS audio)
-    npx explainer-video .                               Turn your current local repo into a launch MP4
-    npx explainer-video <repo> --style skyline          Choose: macbook (default) | skyline | cli
-    npx explainer-video <repo> --aspect both            Export both 16:9 (X/YouTube) & 9:16 (Reels/Shorts)
-    npx explainer-video <repo> --voice                  Add neural TTS voiceover + .srt subtitles
+    npx explainer-video-fork <owner/repo>                    Turn any GitHub repo into a 3D launch MP4
+    npx explainer-video-fork https://github.com/owner/repo   Full GitHub URL -> 1080p MP4 (-14 LUFS audio)
+    npx explainer-video-fork .                               Turn your current local repo into a launch MP4
+    npx explainer-video-fork <repo> --style skyline          Choose: macbook (default) | skyline | cli
+    npx explainer-video-fork <repo> --aspect both            Export both 16:9 (X/YouTube) & 9:16 (Reels/Shorts)
+    npx explainer-video-fork <repo> --voice                  Add neural TTS voiceover + .srt subtitles
 
   STUDIO & ENGINE COMMANDS:
-    npx explainer-video list                            List all ${styles.length} deterministic templates (${groupByStation(styles).length} categories)
-    npx explainer-video render <style-id> --out a.mp4   Render any of the ${styles.length} templates or custom HTML
-    npx explainer-video studio [--port 4173]            Launch local interactive gallery & live stage
-    npx explainer-video trailer                         Render the 24s 128-BPM flagship sizzle trailer
+    npx explainer-video-fork list                            List all ${styles.length} deterministic templates (${groupByStation(styles).length} categories)
+    npx explainer-video-fork render <style-id> --out a.mp4   Render any of the ${styles.length} templates or custom HTML
+    npx explainer-video-fork studio [--port 4173]            Launch local interactive gallery & live stage
+    npx explainer-video-fork trailer                         Render the 24s 128-BPM flagship sizzle trailer
 
   OPTIONS:
     --style <id>       Launch template: macbook-3d-showcase | github-3d-skyline | cli-terminal-launch
@@ -172,7 +172,7 @@ async function main() {
   if (sub === "render") {
     const target = args[1];
     if (!target) {
-      console.error("Usage: npx explainer-video render <style-id-or-html> [--out out/video.mp4]");
+      console.error("Usage: npx explainer-video-fork render <style-id-or-html> [--out out/video.mp4]");
       process.exit(1);
     }
     const aspects = aspectArg === "both" ? ["16:9", "9:16"] : [aspectArg];
@@ -213,7 +213,7 @@ async function main() {
 
   const payload = await resolveRepoOrUrlPayload(sub);
   if (!payload) {
-    console.error(`Could not resolve repository, URL, or template: "${sub}". Run "npx explainer-video --help" for usage.`);
+    console.error(`Could not resolve repository, URL, or template: "${sub}". Run "npx explainer-video-fork --help" for usage.`);
     process.exit(1);
   }
 

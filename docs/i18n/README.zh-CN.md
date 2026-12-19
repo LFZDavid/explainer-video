@@ -7,7 +7,7 @@
 **用纯代码 1:1 复刻 100+ 爆款 YouTube 3D 与动画频道画风（$0 生图账单）。**
 
 <p align="center">
-  <a href="https://github.com/doorlessai/explainer-video/stargazers"><img src="https://img.shields.io/github/stars/doorlessai/explainer-video?style=flat-square&logo=github&color=18181b" alt="GitHub Stars" /></a>
+  <a href="https://github.com/LFZDavid/explainer-video/stargazers"><img src="https://img.shields.io/github/stars/LFZDavid/explainer-video?style=flat-square&logo=github&color=18181b" alt="GitHub Stars" /></a>
   <a href="#styles"><img src="https://img.shields.io/badge/YouTube_Styles-100%2B-ef4444?style=flat-square&logo=youtube&logoColor=white" alt="100+ YouTube Styles" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License" /></a>
 </p>
@@ -135,26 +135,6 @@
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### 项目赞助 · [支持本项目 ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>想要真人实拍感画面、数字人口播或带货短片？把参考视频或需求丢给 Renoise AI，一个订阅调遍全球顶流视频大模型，超长单镜一次生成，角色全程一致。</p><p>Cutting Room 自动剪气口、配字幕音效，几小时的活几分钟搞定；网页、App 及 Claude Code、Codex（MCP）都能直接做，1080p 视频低至 ¥0.22/秒。</p><p>🔥 <strong>Advanced 年付首年限时 2.1 折，每天不到 ¥10，新会员热门模型不限量生成。</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">解锁无限生成 + 2.1 折&nbsp;→</a></p></td>
-</tr>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="https://openspeaker.ai/?r=403259&amp;s=explainer"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>
-<td><p>OpenSpeaker 是专为创作者与 AI Agent 打造的高性价比多引擎配音与音频平台——通过一套统一 API 或 MCP 服务（支持 Claude Code / Codex / Cursor），即可调用 ElevenLabs、MiniMax、Fish Audio、Vbee 与 Edge 音色库，并原生输出对齐好的 SRT 字幕。</p><p>按量付费、无需绑定月费订阅，<strong>低至 $5 起享 1,000,000 积分</strong>。<a href="https://openspeaker.ai/?r=403259&amp;s=explainer">立即体验 OpenSpeaker&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="quick-start"></a>
 
 ## 快速上手
@@ -166,13 +146,13 @@
 复制以下内容直接发给你的 AI 助手：
 
 ```text
-帮我安装 https://github.com/doorlessai/explainer-video ，克隆仓库并执行 npm install，挂载 skills/explainer-video 后读取 SKILL.md。
+帮我安装 https://github.com/LFZDavid/explainer-video ，克隆仓库并执行 npm install，挂载 skills/explainer-video 后读取 SKILL.md。
 ```
 
 或通过 [skills.sh](https://skills.sh) 在终端一行命令安装：
 
 ```bash
-npx skills add doorlessai/explainer-video
+npx skills add LFZDavid/explainer-video
 ```
 
 ### 2. 用自然语言描述你要拍的短片
@@ -194,10 +174,10 @@ npx skills add doorlessai/explainer-video
 
 ```bash
 # One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
+npx skills add LFZDavid/explainer-video
 
 # Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
+git clone https://github.com/LFZDavid/explainer-video.git
 cd explainer-video
 npm install
 

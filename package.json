@@ -1,10 +1,10 @@
 {
-  "name": "explainer-video",
+  "name": "explainer-video-fork",
   "version": "4.0.0",
   "description": "Replicate 100+ iconic YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO, Branch Education) and explore developer 3D launch styles in pure Three.js/Canvas code ($0 AI generation cost).",
   "type": "module",
   "bin": {
-    "explainer-video": "./core/cli.mjs"
+    "explainer-video-fork": "./core/cli.mjs"
   },
   "license": "MIT",
   "author": {
@@ -13,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/doorlessai/explainer-video.git"
+    "url": "https://github.com/LFZDavid/explainer-video.git"
   },
   "homepage": "https://doorlessai.github.io/explainer-video/",
   "keywords": [

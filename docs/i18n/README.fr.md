@@ -7,7 +7,7 @@
 **Recréez le style de 100+ chaînes YouTube de référence en 3D et en animation, tout en code, avec 0 $ de frais de génération par IA.**
 
 <p align="center">
-  <a href="https://github.com/doorlessai/explainer-video/stargazers"><img src="https://img.shields.io/github/stars/doorlessai/explainer-video?style=flat-square&logo=github&color=18181b" alt="GitHub Stars" /></a>
+  <a href="https://github.com/LFZDavid/explainer-video/stargazers"><img src="https://img.shields.io/github/stars/LFZDavid/explainer-video?style=flat-square&logo=github&color=18181b" alt="GitHub Stars" /></a>
   <a href="#styles"><img src="https://img.shields.io/badge/YouTube_Styles-100%2B-ef4444?style=flat-square&logo=youtube&logoColor=white" alt="100+ YouTube Styles" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License" /></a>
 </p>
@@ -135,26 +135,6 @@ Les signatures visuelles 3D et motion design des plus grandes chaînes d'explica
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### Sponsors · [Soutenir ce projet ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>Plans réalistes, présentateurs IA ou pubs produit ? Déposez une référence ou une idée dans Renoise AI : les meilleurs modèles vidéo IA dans un seul abonnement, avec des personnages cohérents.</p><p>Cutting Room monte automatiquement les sous-titres et le son en quelques minutes sur le web, mobile ou Claude Code / Codex via MCP — vidéo 1080p dès 0,033 $/s.</p><p>🔥 <strong>Forfait annuel Advanced à -79 % pour une durée limitée — moins de 1,40 $/jour, modèles populaires en illimité pour les nouveaux membres.</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">Débloquer l’illimité + -79 %&nbsp;→</a></p></td>
-</tr>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="https://openspeaker.ai/?r=403259&amp;s=explainer"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>
-<td><p>OpenSpeaker est une API voix off et audio IA multi-fournisseurs abordable conçue pour les créateurs et les agents IA — accédez aux voix ElevenLabs, MiniMax, Fish Audio, Vbee et Edge via une API unifiée ou un serveur MCP (Claude Code / Codex / Cursor), avec alignement SRT intégré.</p><p>Paiement à l’usage sans abonnement mensuel — <strong>à partir de 5 $ pour 1,000,000 de crédits</strong>. <a href="https://openspeaker.ai/?r=403259&amp;s=explainer">Découvrir OpenSpeaker&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="quick-start"></a>
 
 ## Démarrage Rapide
@@ -166,13 +146,13 @@ Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, an
 Envoyez ce message à votre agent :
 
 ```text
-Installe https://github.com/doorlessai/explainer-video : clone le dépôt, lance npm install, connecte skills/explainer-video et lis SKILL.md.
+Installe https://github.com/LFZDavid/explainer-video : clone le dépôt, lance npm install, connecte skills/explainer-video et lis SKILL.md.
 ```
 
 Ou installez en une commande via [skills.sh](https://skills.sh) :
 
 ```bash
-npx skills add doorlessai/explainer-video
+npx skills add LFZDavid/explainer-video
 ```
 
 ### 2. Décrivez votre film simplement
@@ -194,10 +174,10 @@ Avec explainer-video, analyse les points forts de mon projet et réalise un film
 
 ```bash
 # One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
+npx skills add LFZDavid/explainer-video
 
 # Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
+git clone https://github.com/LFZDavid/explainer-video.git
 cd explainer-video
 npm install
 

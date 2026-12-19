@@ -1,6 +1,6 @@
 /**
  * explainer-video · core/repo-ingest.mjs
- * Zero-config repository & URL metadata resolver for `npx explainer-video <repo-or-url>`:
+ * Zero-config repository & URL metadata resolver for `npx explainer-video-fork <repo-or-url>`:
  * - Accepts `owner/repo`, `https://github.com/owner/repo`, local directory (`.` or `/path`), or any HTTPS URL.
  * - Extracts repo name, tagline, star count, primary language, license, and smart install command.
  * - Encodes deterministic UTF-8 base64url `?payload=` query string for live 3D launch templates.

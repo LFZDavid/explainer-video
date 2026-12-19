@@ -7,7 +7,7 @@
 **인기 YouTube 3D 및 애니메이션 채널 100+곳의 스타일을 코드만으로 재현하세요. AI 생성 비용은 $0입니다.**
 
 <p align="center">
-  <a href="https://github.com/doorlessai/explainer-video/stargazers"><img src="https://img.shields.io/github/stars/doorlessai/explainer-video?style=flat-square&logo=github&color=18181b" alt="GitHub Stars" /></a>
+  <a href="https://github.com/LFZDavid/explainer-video/stargazers"><img src="https://img.shields.io/github/stars/LFZDavid/explainer-video?style=flat-square&logo=github&color=18181b" alt="GitHub Stars" /></a>
   <a href="#styles"><img src="https://img.shields.io/badge/YouTube_Styles-100%2B-ef4444?style=flat-square&logo=youtube&logoColor=white" alt="100+ YouTube Styles" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License" /></a>
 </p>
@@ -135,26 +135,6 @@ Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO, Branch Education 등의 스타일�
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### 스폰서 · [이 프로젝트 후원하기 ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>실사 영상, AI 아바타 토킹 영상이나 제품 광고가 필요하신가요? 참고 영상이나 아이디어를 Renoise AI에 넣으면 하나의 구독으로 글로벌 최상위 AI 영상 모델을 호출하고, 롱테이크 원샷과 일관된 캐릭터를 생성합니다.</p><p>Cutting Room이 호흡 컷 편집, 자막과 효과음을 몇 분 만에 자동 완성합니다. 웹·모바일 및 Claude Code / Codex(MCP)를 지원하며 1080p 영상은 초당 $0.033부터 시작합니다.</p><p>🔥 <strong>Advanced 연간 플랜 기간 한정 79% 할인 — 하루 $1.40 미만, 신규 회원 인기 모델 무제한 생성.</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">무제한 생성 + 79% 할인 받기&nbsp;→</a></p></td>
-</tr>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="https://openspeaker.ai/?r=403259&amp;s=explainer"><img src="https://doorlessai.github.io/explainer-video/readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>
-<td><p>OpenSpeaker는 크리에이터와 AI 에이전트를 위한 합리적인 멀티 프로바이더 AI 보이스오버·오디오 API입니다. 단일 통합 API 또는 MCP 서버(Claude Code / Codex / Cursor 지원)로 ElevenLabs, MiniMax, Fish Audio, Vbee, Edge 음성을 호출하고 타임스탬프가 정렬된 SRT 자막을 기본 출력합니다.</p><p>월 구독 없이 쓴 만큼만 내는 종량제로, <strong>$5에 1,000,000 크레딧부터 시작</strong>할 수 있습니다. <a href="https://openspeaker.ai/?r=403259&amp;s=explainer">OpenSpeaker 시작하기&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="quick-start"></a>
 
 ## 빠른 시작
@@ -166,13 +146,13 @@ Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, an
 아래 메시지를 에이전트에게 전송하세요:
 
 ```text
-https://github.com/doorlessai/explainer-video 저장소를 클론하고 npm install 실행 후 skills/explainer-video/SKILL.md 를 읽어줘.
+https://github.com/LFZDavid/explainer-video 저장소를 클론하고 npm install 실행 후 skills/explainer-video/SKILL.md 를 읽어줘.
 ```
 
 또는 [skills.sh](https://skills.sh)로 명령어 한 줄 설치:
 
 ```bash
-npx skills add doorlessai/explainer-video
+npx skills add LFZDavid/explainer-video
 ```
 
 ### 2. 원하는 영상을 자연어로 설명
@@ -194,10 +174,10 @@ explainer-video로 내 프로젝트의 핵심 특징을 읽고 saas-spatial-tour
 
 ```bash
 # One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
+npx skills add LFZDavid/explainer-video
 
 # Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
+git clone https://github.com/LFZDavid/explainer-video.git
 cd explainer-video
 npm install
 

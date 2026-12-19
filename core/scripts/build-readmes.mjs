@@ -105,15 +105,6 @@ function buildLocaleReadme(locale, styles, stations) {
       ? `${pack.featuredHeading}\n\n${pack.featuredQuote}\n\n` + buildStyleGrid(featured, locale, galleryUrl, repoRel) + `---\n\n`
       : "";
 
-  const sponsorUrlHtml = "https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612";
-  const openSpeakerUrlHtml = "https://openspeaker.ai/?r=403259&amp;s=explainer";
-  const openSpeakerRow = pack.sponsorOpenSpeakerHtml
-    ? `\n<tr>\n<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="${openSpeakerUrlHtml}"><img src="${PAGES_ASSET_BASE}/readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>\n<td>${pack.sponsorOpenSpeakerHtml}</td>\n</tr>`
-    : "";
-  const sponsorBlock = pack.sponsorRenoiseHtml
-    ? `<!-- project-sponsor:start -->\n<a id="project-sponsor"></a>\n\n#### ${pack.sponsorHeading} · [${pack.sponsorSupportCta}](https://telegram.me/CrazyKaomei)\n\n<table>\n<tr>\n<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="${sponsorUrlHtml}"><img src="${PAGES_ASSET_BASE}/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>\n<td>${pack.sponsorRenoiseHtml}</td>\n</tr>${openSpeakerRow}\n</table>\n\n<!-- project-sponsor:end -->\n\n---\n\n`
-    : "";
-
   let stationBlocks = "";
   for (let i = 0; i < stations.length; i++) {
     const st = stations[i];
@@ -150,7 +141,7 @@ function buildLocaleReadme(locale, styles, stations) {
     .join("\n\n");
 
   const badgesBar = `<p align="center">
-  <a href="https://github.com/doorlessai/explainer-video/stargazers"><img src="https://img.shields.io/github/stars/doorlessai/explainer-video?style=flat-square&logo=github&color=18181b" alt="GitHub Stars" /></a>
+  <a href="https://github.com/LFZDavid/explainer-video/stargazers"><img src="https://img.shields.io/github/stars/LFZDavid/explainer-video?style=flat-square&logo=github&color=18181b" alt="GitHub Stars" /></a>
   <a href="#styles"><img src="https://img.shields.io/badge/YouTube_Styles-100%2B-ef4444?style=flat-square&logo=youtube&logoColor=white" alt="100+ YouTube Styles" /></a>
   <a href="${repoRel}LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License" /></a>
 </p>`;
@@ -191,7 +182,7 @@ ${pack.whyTable}
 
 ---
 
-${featuredBlock}${sponsorBlock}<a id="quick-start"></a>
+${featuredBlock}<a id="quick-start"></a>
 
 ${pack.quickHeading}
 
@@ -208,7 +199,7 @@ ${pack.installPrompt}
 ${pack.skillsShDesc}
 
 \`\`\`bash
-npx skills add doorlessai/explainer-video
+npx skills add LFZDavid/explainer-video
 \`\`\`
 
 ${pack.step2Title}
@@ -230,10 +221,10 @@ ${pack.launchCreatePrompt}
 
 \`\`\`bash
 # One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
+npx skills add LFZDavid/explainer-video
 
 # Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
+git clone https://github.com/LFZDavid/explainer-video.git
 cd explainer-video
 npm install
 

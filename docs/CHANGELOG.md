@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] - 2026-12-04
+## [4.0.0] - 2026-12-04
 
 ### Added
 - **Core Deterministic Code-Video Engine (`core/`)**:
@@ -10,7 +10,7 @@
   - Headless Chrome (`playwright-core`) frame-exact MP4, animated WebP, and poster renderer (`render-video.mjs`) + one-command film builder (`build-film.mjs`).
   - Automated dual-aspect visual QA (`readcheck.mjs`) checking text frame clearance, pairwise text overlap collisions, and frame motion variance.
   - Broadcast `-14 LUFS` audio pipeline (`core/audio/`): 14 pure-code procedural Foley SFX, 6 ambient musical beds, neural `edge-tts` word-boundary caption alignment (`.srt` + JSON) with offline fallback, and automatic `-9 dB` voice sidechain ducking.
-- **32 Pure-Code Explainer Styles Across 8 Visual Stations (`styles/`)**:
+- **Pure-Code Explainer Styles Across 8 Visual Stations (`styles/`)** — 32 launch styles below, since expanded to 132 templates:
   - Station 01 · Editorial & Investigation (`vox-halftone`, `nyt-scrollstory`, `redacted-dossier`, `headline-collage`)
   - Station 02 · Minimalist Philosophy & Essays (`koe-monochrome`, `visualize-value`, `swiss-kinetic`, `zen-ink-paper`)
   - Station 03 · Finance, Markets & Wealth (`bloomberg-terminal`, `neon-wealth`, `empire-timeline`, `versus-arena`)
@@ -20,6 +20,6 @@
   - Station 07 · SaaS, Product & UI Motion (`saas-camera-tour`, `cli-hacker-demo`, `chat-story-thread`, `funnel-conversion`)
   - Station 08 · High-Tempo Rankings & Simulations (`tier-list-ranking`, `bar-chart-race`, `crowd-simulation`, `kinetic-manifesto`)
 - **Google Antigravity Native Plugin + Cross-Agent Packaging**:
-  - `.antigravity-plugin/plugin.json`, `plugin.json`, `mcp_config.json`, and self-contained **Explainer Studio MCP App** (`mcp/server.mjs` + `mcp/studio-app.html`) with `aux_pane` side-panel integration.
+  - `plugin.json`, `mcp_config.json`, and self-contained **Explainer Studio MCP App** (`mcp/server.mjs` + `mcp/studio-app.html`) with `aux_pane` side-panel integration.
   - Open Agent Skills standard (`skills/explainer-video/SKILL.md`), `.claude-plugin/`, and `.cursor-plugin/` manifests.
-- **Interactive 60fps GitHub Pages Gallery (`docs/`)** & Light/Dark adaptive bilingual READMEs (`README.md`, `README.zh-CN.md`).
+- **Interactive 60fps GitHub Pages Gallery (`docs/`)** & Light/Dark adaptive 9-language READMEs (`README.md` + 8 translations in `docs/i18n/`).

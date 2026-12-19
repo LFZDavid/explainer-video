@@ -180,25 +180,6 @@ async function testPluginManifests() {
   const skillMdPath = path.join(REPO_ROOT, "skills/explainer-video/SKILL.md");
   const skillSize = fs.statSync(skillMdPath).size;
   assert.ok(skillSize < 24000, `SKILL.md must stay under 24,000 bytes (got ${skillSize})`);
-  const skillSrc = fs.readFileSync(skillMdPath, "utf-8");
-  assert.ok(
-    skillSrc.includes("https://renoise.ai/?utm_medium=github&utm_source=explainer-video-chen-202612"),
-    "SKILL.md must include full unshortened Renoise sponsor recommendation URL"
-  );
-  assert.ok(
-    skillSrc.includes("https://openspeaker.ai/?r=403259&s=explainer"),
-    "SKILL.md must include full OpenSpeaker exclusive TTS partner URL"
-  );
-  const osTtsMod = await import("../audio/openspeaker-tts.mjs");
-  assert.equal(osTtsMod.OPENSPEAKER_SIGNUP_URL, "https://openspeaker.ai/?r=403259&s=explainer");
-  assert.equal(osTtsMod.normalizeOpenSpeakerVoiceId("nPczCjzI2devNBz1zQrb", "elevenlabs"), "elevenlabs_nPczCjzI2devNBz1zQrb");
-  const parsedCues = osTtsMod.parseSrtToCues("1\n00:00:00,100 --> 00:00:01,850\nPure code explainers.\n");
-  assert.equal(parsedCues.length, 1);
-  assert.equal(parsedCues[0].text, "Pure code explainers.");
-  const osHelpOut = execFileSync(process.execPath, [path.join(REPO_ROOT, "core/audio/openspeaker-tts.mjs"), "--help"], {
-    encoding: "utf-8",
-  });
-  assert.ok(osHelpOut.includes("https://openspeaker.ai/?r=403259&s=explainer"));
   pass("All plugin manifests, logo paths, and SKILL.md token budget limits passed");
 }
 
@@ -364,25 +345,8 @@ async function testDocsAndReadmes(styles) {
   for (const readmeName of readmeFiles) {
     const content = fs.readFileSync(path.join(REPO_ROOT, readmeName), "utf-8");
     assert.ok(!content.includes("#gh-dark-mode-only"), `${readmeName} must use <picture> instead of HTML #gh-dark-mode-only`);
-    assert.ok(content.includes("npx skills add doorlessai/explainer-video"), `${readmeName} must include skills.sh install command`);
-    assert.ok(!content.includes("npx github:doorlessai/explainer-video"), `${readmeName} must not display retired npx repo-to-video block`);
-    assert.ok(content.includes('id="sponsor-renoise"'), `${readmeName} must include Renoise sponsor anchor`);
-    assert.ok(content.includes('id="sponsor-openspeaker"'), `${readmeName} must include OpenSpeaker sponsor anchor`);
-    assert.ok(
-      content.indexOf('id="sponsor-renoise"') < content.indexOf('id="sponsor-openspeaker"'),
-      `${readmeName} must place OpenSpeaker #2 right below Renoise #1`
-    );
-    assert.equal(
-      (content.match(/https:\/\/renoise\.ai\/\?utm_medium=github&amp;utm_source=explainer-video-chen-202612/g) || []).length,
-      2,
-      `${readmeName} must link both Renoise logo and CTA to full explainer-video UTM URL`
-    );
-    assert.equal(
-      (content.match(/https:\/\/openspeaker\.ai\/\?r=403259&amp;s=explainer/g) || []).length,
-      2,
-      `${readmeName} must link both OpenSpeaker logo and CTA to full explainer-video referral+source URL`
-    );
-    assert.ok(!content.includes("compare.renoise.ai"), `${readmeName} must keep single tracked Renoise CTA without competing compare link`);
+    assert.ok(content.includes("npx skills add LFZDavid/explainer-video"), `${readmeName} must include skills.sh install command`);
+    assert.ok(!content.includes("npx github:LFZDavid/explainer-video"), `${readmeName} must not display retired npx repo-to-video block`);
     const zh = readmeName.endsWith("README.zh-CN.md");
     const cells = new Map();
     for (const [, cell] of content.matchAll(/<td [^>]*>([\s\S]*?)<\/td>/g)) {
@@ -421,8 +385,8 @@ async function testDocsAndReadmes(styles) {
   assert.ok(trailerWebpSize > 500_000 && trailerWebpSize < 5_000_000, `trailer-hero.webp must stay under 5MB Camo limit (got ${trailerWebpSize})`);
   const galleryHtml = fs.readFileSync(path.join(REPO_ROOT, "docs/index.html"), "utf-8");
   assert.match(galleryHtml, /<title>[^<]*100\+ YouTube 3D & Animation Styles/);
-  assert.ok(galleryHtml.includes("npx skills add doorlessai/explainer-video"), "docs/index.html must feature skills.sh CLI install");
-  assert.ok(!galleryHtml.includes("npx github:doorlessai/explainer-video"), "docs/index.html must not feature retired npx repo-to-video input");
+  assert.ok(galleryHtml.includes("npx skills add LFZDavid/explainer-video"), "docs/index.html must feature skills.sh CLI install");
+  assert.ok(!galleryHtml.includes("npx github:LFZDavid/explainer-video"), "docs/index.html must not feature retired npx repo-to-video input");
   const inlineScripts = [...galleryHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.ok(inlineScripts.length >= 1, "Expected inline script in docs/index.html");
   for (const sm of inlineScripts) {
@@ -444,7 +408,7 @@ async function testRepoCliAndTrailer() {
 
   const { inspectLocalRepository, encodePayloadBase64Url } = await import("../repo-ingest.mjs");
   const payload = inspectLocalRepository(REPO_ROOT);
-  assert.equal(payload.fullName, "doorlessai/explainer-video");
+  assert.equal(payload.fullName, "LFZDavid/explainer-video");
   const encoded = encodePayloadBase64Url({
     ...payload,
     fullName: "vercel/ai",

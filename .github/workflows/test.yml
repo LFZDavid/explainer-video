@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # core/render/browser.mjs honours CHROME_PATH and falls back to
+      # /usr/bin/google-chrome / google-chrome-stable candidates.
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install FFmpeg and Python audio stack (numpy, scipy, Pillow)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-numpy python3-scipy python3-pil
+
+      # Ubuntu's apt "chromium"/"chromium-browser" packages are snap wrappers
+      # that cannot run inside CI containers, so install the official
+      # google-chrome-stable .deb instead (picked up via CHROME_PATH above).
+      - name: Install Google Chrome (headless render engine)
+        run: |
+          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      # Test suite 8 (core/tests/run-all-tests.mjs) asserts that the rendered
+      # trailer artifact out/showcase/launch-trailer-16x9.mp4 already exists,
+      # so it must be produced before `npm test` runs.
+      - name: Render sizzle trailer artifact (required by test suite 8)
+        run: npm run trailer
+
+      # TTS checks run with tts_align.py --offline, so edge-tts is NOT needed
+      # in CI. Note: suite 6 runs dual-aspect readcheck QA across all 132
+      # styles in a real browser — expect a long (20+ min) job.
+      - name: Run test suite
+        run: npm test
