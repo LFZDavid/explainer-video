@@ -116,8 +116,21 @@ TOTAL_FRAMES = int(DUR * FPS)  # 720 frames (24.0s)
 BEAT = 60.0 / 128.0            # 0.46875s per beat @ 128 BPM
 FINALE_SEC = 38 * BEAT         # 17.8125s -> 24.00s (6.19s luxurious 3D Finale!)
 
+def resolve_font(candidates, label):
+    for p in candidates:
+        if os.path.exists(p):
+            return p
+    raise RuntimeError(f"No {label} font found; tried: " + ", ".join(candidates))
+
 def load_sf(size, weight=800):
-    f = ImageFont.truetype("/System/Library/Fonts/SFNS.ttf", size)
+    p = resolve_font([
+        "/System/Library/Fonts/SFNS.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ], "sans-serif display")
+    f = ImageFont.truetype(p, size)
     try:
         f.set_variation_by_axes([100, min(96, max(17, size)), 400, weight])
     except Exception:
@@ -125,15 +138,44 @@ def load_sf(size, weight=800):
     return f
 
 def load_serif_italic(size, bold=False):
-    p = "/System/Library/Fonts/Supplemental/Georgia Bold Italic.ttf" if bold else "/System/Library/Fonts/Supplemental/Georgia Italic.ttf"
-    return ImageFont.truetype(p, size)
+    if bold:
+        candidates = [
+            "/System/Library/Fonts/Supplemental/Georgia Bold Italic.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
+        ]
+    else:
+        candidates = [
+            "/System/Library/Fonts/Supplemental/Georgia Italic.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf",
+        ]
+    return ImageFont.truetype(resolve_font(candidates, "serif italic"), size)
 
 def load_arial(size, bold=False):
-    p = "/System/Library/Fonts/Supplemental/Arial Bold.ttf" if bold else "/System/Library/Fonts/Supplemental/Arial.ttf"
-    return ImageFont.truetype(p, size)
+    if bold:
+        candidates = [
+            "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        ]
+    else:
+        candidates = [
+            "/System/Library/Fonts/Supplemental/Arial.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        ]
+    return ImageFont.truetype(resolve_font(candidates, "sans-serif"), size)
 
 def load_mono(size):
-    return ImageFont.truetype("/System/Library/Fonts/SFNSMono.ttf", size)
+    p = resolve_font([
+        "/System/Library/Fonts/SFNSMono.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    ], "monospace")
+    return ImageFont.truetype(p, size)
 
 # ---------------------------------------------------------------------------
 # 1. Audio Score: 60Hz Hum -> Paper Rip -> 128 BPM Sizzle -> Arpeggiated Cmaj9 Keynote Finale!

@@ -47,12 +47,24 @@ export async function renderExplainer({
       deviceScaleFactor: scale,
     });
     const page = await context.newPage();
+    const pageErrors = [];
+    page.on("pageerror", (err) => {
+      pageErrors.push(`pageerror: ${err.message}`);
+    });
+    page.on("console", (msg) => {
+      if (msg.type() === "error") pageErrors.push(`console.error: ${msg.text()}`);
+    });
     const extraQ = resolved.extraQuery ? `&${resolved.extraQuery}` : "";
     const fullUrl = `${srv.baseUrl}${resolved.urlPath}?aspect=${encodeURIComponent(normAspect)}&capture=1${extraQ}`;
     await page.goto(fullUrl, { waitUntil: "networkidle", timeout: 30000 });
-    await page.waitForFunction(() => window.READY === true && typeof window.seekTo === "function", null, {
-      timeout: 15000,
-    });
+    try {
+      await page.waitForFunction(() => window.READY === true && typeof window.seekTo === "function", null, {
+        timeout: 15000,
+      });
+    } catch (err) {
+      const detail = pageErrors.length ? `; page errors: ${pageErrors.join("; ")}` : "";
+      throw new Error(`Ready signal timeout or failure: ${err.message}${detail}`);
+    }
 
     const pageMeta = await page.evaluate(() => ({
       duration: window.DUR || (window.EXPLAINER_META && window.EXPLAINER_META.duration) || 12,

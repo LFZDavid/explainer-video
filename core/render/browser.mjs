@@ -60,6 +60,8 @@ export async function launchHeadlessBrowser() {
       "--enable-webgl",
       "--ignore-gpu-blocklist",
       "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
       "--font-render-hinting=none",
       "--hide-scrollbars",
       "--mute-audio",

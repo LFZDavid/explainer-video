@@ -22,7 +22,7 @@ jobs:
       - name: Install FFmpeg and Python audio stack (numpy, scipy, Pillow)
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg python3-numpy python3-scipy python3-pil
+          sudo apt-get install -y ffmpeg python3-numpy python3-scipy python3-pil fonts-liberation fonts-dejavu-core
 
       # Ubuntu's apt "chromium"/"chromium-browser" packages are snap wrappers
       # that cannot run inside CI containers, so install the official
