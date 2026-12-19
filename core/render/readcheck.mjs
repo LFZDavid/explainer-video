@@ -115,7 +115,18 @@ export async function runReadcheck({
 
         if (i === 1 || i === Math.floor(samples / 2) || i === samples - 1) {
           const p = path.join(tmpDir, `s_${i}.jpg`);
-          fs.writeFileSync(p, await page.screenshot({ type: "jpeg", quality: 75 }));
+          try {
+            fs.writeFileSync(
+              p,
+              await page.screenshot({
+                type: "jpeg",
+                quality: 75,
+                timeout: envPositiveInt("EXPLAINER_SCREENSHOT_TIMEOUT_MS", 90000),
+              })
+            );
+          } catch (err) {
+            throw new Error(`[readcheck] ${target} (${aspect}) screenshot failed: ${err.message}`, { cause: err });
+          }
           shotPaths.push(p);
         }
       }
