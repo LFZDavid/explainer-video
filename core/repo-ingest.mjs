@@ -96,7 +96,7 @@ export function inspectLocalRepository(dirPath) {
   if (fs.existsSync(pkgPath)) {
     try {
       pkgJson = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
-      if (pkgJson.name) name = pkgJson.name.replace(/^@[^/]+\//, "") || name;
+      if (owner === "open-source" && pkgJson.name) name = pkgJson.name.replace(/^@[^/]+\//, "") || name;
       if (owner === "open-source" && pkgJson.repository) {
         const repoUrl = typeof pkgJson.repository === "string" ? pkgJson.repository : (pkgJson.repository.url || "");
         const parsedRepo = parseGitHubSlug(repoUrl.replace(/^git\+/, ""));
