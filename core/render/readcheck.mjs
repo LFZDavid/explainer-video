@@ -62,13 +62,18 @@ export async function runReadcheck({
 
       const extraQ = resolved.extraQuery ? `&${resolved.extraQuery}` : "";
       const url = `${srv.baseUrl}${resolved.urlPath}?aspect=${encodeURIComponent(aspect)}&capture=1${extraQ}`;
-      await page.goto(url, {
-        waitUntil: "networkidle",
-        timeout: envPositiveInt("EXPLAINER_GOTO_TIMEOUT_MS", 25000),
-      });
-      await page.waitForFunction(() => window.READY === true && typeof window.__EXPLAINER_READCHECK__ === "function", null, {
-        timeout: envPositiveInt("EXPLAINER_READCHECK_READY_TIMEOUT_MS", 12000),
-      });
+      try {
+        await page.goto(url, {
+          waitUntil: "networkidle",
+          timeout: envPositiveInt("EXPLAINER_GOTO_TIMEOUT_MS", 25000),
+        });
+        await page.waitForFunction(() => window.READY === true && typeof window.__EXPLAINER_READCHECK__ === "function", null, {
+          timeout: envPositiveInt("EXPLAINER_READCHECK_READY_TIMEOUT_MS", 12000),
+        });
+      } catch (err) {
+        const pe = pageErrors.length ? ` | pageErrors: ${pageErrors.join(" ; ")}` : "";
+        throw new Error(`[readcheck] ${target} (${aspect}) readiness failed: ${err.message}${pe}`, { cause: err });
+      }
 
       const dur = await page.evaluate(() => window.DUR || 12);
       const issues = [];

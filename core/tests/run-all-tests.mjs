@@ -270,7 +270,7 @@ async function testAllStylesReadcheck() {
       await srv.close();
     }
 
-    const batchSize = 4;
+    const batchSize = Math.max(1, Number(process.env.EXPLAINER_READCHECK_BATCH) || 4);
     for (let i = 0; i < styles.length; i += batchSize) {
       const batch = styles.slice(i, i + batchSize);
       const results = await Promise.all(
