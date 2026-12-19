@@ -90,7 +90,7 @@ async function testStylesCatalogAndDeterminism() {
   assert.equal(handles.size, 100, "Expected 100 distinct YouTube channel handles");
   assert.equal(stations.size, 8, `Expected 8 scenario stations, found ${stations.size}`);
   pass(`Verified ${styles.length} styles across ${stations.size} stations (zero Math.random/Date.now violations)`);
-  return styles;
+  stylesCache = styles;
 }
 
 async function testMcpServer() {
@@ -241,7 +241,14 @@ async function testAudioPipeline() {
   }
 }
 
-async function testAllStylesReadcheck(styles) {
+let stylesCache;
+function getStyles() {
+  if (!stylesCache) stylesCache = loadAllStyles();
+  return stylesCache;
+}
+
+async function testAllStylesReadcheck() {
+  const styles = getStyles();
   console.log(`\n[6/8] Dual-Aspect (16:9 & 9:16) Headless Readcheck QA Across All ${styles.length} Styles`);
   const browser = await launchHeadlessBrowser();
   const failures = [];
@@ -284,7 +291,8 @@ async function testAllStylesReadcheck(styles) {
   pass(`All ${styles.length} styles passed 16:9 & 9:16 boundary, collision, and motion QA`);
 }
 
-async function testDocsAndReadmes(styles) {
+async function testDocsAndReadmes() {
+  const styles = getStyles();
   console.log("\n[7/8] 9-Language Gallery, SEO Assets & 10-File README Integrity Checks");
   const styleIds = new Set(styles.map((s) => s.id));
   assert.equal(LOCALES.length, 9);
@@ -428,16 +436,43 @@ async function testRepoCliAndTrailer() {
   pass("npx repo-to-video CLI, custom payload QA, and 16:9 master sizzle trailer verified");
 }
 
+const TEST_SUITES = [
+  { id: 1, name: "Core Motion & Determinism", run: testCoreMotion },
+  { id: 2, name: "Styles Catalog & Determinism Audit", run: testStylesCatalogAndDeterminism },
+  { id: 3, name: "MCP Server & Studio UI Resource", run: testMcpServer },
+  { id: 4, name: "Plugin Manifests", run: testPluginManifests },
+  { id: 5, name: "Audio Pipeline", run: testAudioPipeline },
+  { id: 6, name: "Dual-Aspect Headless Readcheck QA (132 styles)", run: testAllStylesReadcheck },
+  { id: 7, name: "Docs & README Integrity", run: testDocsAndReadmes },
+  { id: 8, name: "Repo CLI, Payload & Trailer", run: testRepoCliAndTrailer },
+];
+
+function parseSuiteList(raw) {
+  return new Set(
+    String(raw || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+  );
+}
+
 async function main() {
-  await testCoreMotion();
-  const styles = await testStylesCatalogAndDeterminism();
-  await testMcpServer();
-  await testPluginManifests();
-  await testAudioPipeline();
-  await testAllStylesReadcheck(styles);
-  await testDocsAndReadmes(styles);
-  await testRepoCliAndTrailer();
-  console.log(`\n🎉 ALL ${passedCount}/8 TEST SUITES PASSED CLEANLY!`);
+  const only = parseSuiteList(process.env.EXPLAINER_TEST_ONLY);
+  const skip = parseSuiteList(process.env.EXPLAINER_TEST_SKIP);
+  let executed = 0;
+  let skipped = 0;
+  for (const suite of TEST_SUITES) {
+    const id = String(suite.id);
+    const shouldSkip = (only.size > 0 && !only.has(id)) || skip.has(id);
+    if (shouldSkip) {
+      skipped++;
+      console.log(`\n⏭️  SKIP suite ${id} — ${suite.name}`);
+      continue;
+    }
+    executed++;
+    await suite.run();
+  }
+  console.log(`\n🎉 ALL ${passedCount}/${executed} EXECUTED TEST SUITES PASSED CLEANLY!${skipped ? ` (${skipped} skipped)` : ""}`);
 }
 
 main().catch((err) => {

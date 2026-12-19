@@ -8,12 +8,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      # core/render/browser.mjs honours CHROME_PATH and falls back to
-      # /usr/bin/google-chrome / google-chrome-stable candidates.
-      CHROME_PATH: /usr/bin/google-chrome
-      EXPLAINER_READY_TIMEOUT_MS: "90000"
-      EXPLAINER_READCHECK_READY_TIMEOUT_MS: "60000"
-      EXPLAINER_TRAILER_CONCURRENCY: "2"
+      # Suites 6 (headless readcheck across 132 styles) and 8 (browser QA +
+      # rendered trailer artifact) need Chrome / `npm run trailer`; they run
+      # in the nightly/manual heavy-tests.yml workflow instead.
+      EXPLAINER_TEST_SKIP: "6,8"
     steps:
       - uses: actions/checkout@v4
 
@@ -27,28 +25,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg python3-numpy python3-scipy python3-pil fonts-liberation fonts-dejavu-core
 
-      # Ubuntu's apt "chromium"/"chromium-browser" packages are snap wrappers
-      # that cannot run inside CI containers, so install the official
-      # google-chrome-stable .deb instead (picked up via CHROME_PATH above).
-      - name: Install Google Chrome (headless render engine)
-        run: |
-          sudo rm -f /usr/share/keyrings/google-chrome.gpg
-          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/google-chrome.gpg
-          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
-          sudo apt-get update
-          sudo apt-get install -y google-chrome-stable
-
       - name: Install Node dependencies
         run: npm ci
 
-      # Test suite 8 (core/tests/run-all-tests.mjs) asserts that the rendered
-      # trailer artifact out/showcase/launch-trailer-16x9.mp4 already exists,
-      # so it must be produced before `npm test` runs.
-      - name: Render sizzle trailer artifact (required by test suite 8)
-        run: npm run trailer
-
-      # TTS checks run with tts_align.py --offline, so edge-tts is NOT needed
-      # in CI. Note: suite 6 runs dual-aspect readcheck QA across all 132
-      # styles in a real browser — expect a long (20+ min) job.
-      - name: Run test suite
+      # Lightweight suites 1-5 and 7 only (no Chrome, no trailer render).
+      - name: Run lightweight test suites
         run: npm test
