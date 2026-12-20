@@ -83,3 +83,88 @@ node "$EXPLAINER_ROOT/core/build-film.mjs" <project-html-or-style> \
 ```
 
 Finally, extract 2–3 representative PNG frames with `ffmpeg` and inspect them visually to confirm visual polish before delivering the MP4 path to the user.
+
+## Hermes Agent (local-ai stack)
+
+**When to use this section.** When Hermes runs inside the Docker container `local-ai-hermes` on the `local-ai` stack, do **not** clone the fork, install Node dependencies, or run the CLI locally in the container. Instead, call the internal on-demand `explainer` HTTP service through the `svcctl` controller. Everything below is self-contained: do not rely on `references/` or `scripts/` from the fork.
+
+**Environment variables** (already injected in the Hermes container when configured):
+
+| Variable | Meaning |
+| --- | --- |
+| `SVCCTL_URL` | `svcctl` controller base URL (host-gateway address, no trailing slash) |
+| `SVCCTL_TOKEN` | Bearer token for `svcctl` (never print, never put in argv) |
+| `EXPLAINER_API_URL` | Internal explainer service base URL, default `http://explainer:8790` |
+
+The explainer HTTP API has no auth and is reachable only on the internal `local-ai-net` network (not from mobile or the public internet). **Never present file URLs as public browser/mobile links** — they only work inside that Docker network. Return the file names and the host paths under `outputs/explainer/` instead.
+
+**Failure behavior.** If `SVCCTL_URL` or `SVCCTL_TOKEN` is missing, or the controller/service is unreachable, fail clearly: report that remote explainer rendering is unavailable. Do **not** attempt a local render inside the Hermes container, and do **not** retry in a tight loop on `409`, `503`, or `403`.
+
+### Procedure
+
+Set fail-safe cleanup so the service is always released, including on error:
+
+```bash
+API="${EXPLAINER_API_URL:-http://explainer:8790}"
+release() {
+  curl -sS -X POST "$SVCCTL_URL/release" \
+    -H "Authorization: Bearer $SVCCTL_TOKEN" \
+    -H "Content-Type: application/json" \
+    -d '{"service":"explainer"}' >/dev/null || true
+}
+trap release EXIT
+```
+
+1. **Acquire** the GPU service (TTL 1800s, refreshable as heartbeat):
+
+```bash
+curl -sS -X POST "$SVCCTL_URL/acquire" \
+  -H "Authorization: Bearer $SVCCTL_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"service":"explainer","ttl":1800}'
+```
+
+   Success: `{"status":"running","service":"explainer","handle":"...","refcount":...}`.
+   `409` (`gpu_busy`), `503` (`start_failed`), `403` (unknown service / auth): report the error and stop — do **not** loop. Calling `/acquire` again for the same service refreshes the TTL without a new handle; use this if a long render approaches the TTL.
+
+2. **Health check and optional style list** (132 styles):
+
+```bash
+curl -sS "$API/health"          # expect {"ok":true}
+curl -sS "$API/styles"          # {"styles":["vox-halftone", ...]}
+```
+
+3. **Submit a render job** (`POST /render`, returns `202 {"job_id":"...","status":"queued"}`; `400/404/413` return JSON errors):
+
+```bash
+curl -sS -X POST "$API/render" \
+  -H "Content-Type: application/json" \
+  -d '{"style":"vox-halftone","aspect":"both","mode":"film"}'
+```
+
+   - `style` (required): slug from `/styles`, e.g. `vox-halftone`.
+   - `aspect`: `"16:9"` (default) | `"9:16"` | `"both"`.
+   - `mode`: `"render"` (default; fast **silent** render, no narration/QA) | `"film"` (full `build-film`, narration via edge-tts by default, plus QA).
+   - `voice`: optional bool, relevant in `film` mode (narration ON by default; `false` -> `--no-voice`).
+   - `duration`: optional integer seconds, **render mode only**, bounded roughly `1..600`.
+
+4. **Poll the job** about every 2 seconds until status is `done` or `error`:
+
+```bash
+curl -sS "$API/jobs/<job_id>"
+```
+
+   Returns `{id,status:"queued"|"running"|"done"|"error",style,aspect,mode,files:["....mp4"],error?,created_at,finished_at}`. If `error`, report it. If the job runs long enough to approach the TTL, call `/acquire` again for the same service as a heartbeat.
+
+5. **Retrieve results.** When `done`, `files` lists the MP4 file names. Fetch a file internally with `GET $API/files/<fichier>` if bytes are needed, but report to the user the file names and the host paths in `outputs/explainer/` (volume; Git-ignored). Do not claim a public URL.
+
+6. **Release** the service in every case (with `trap` above, or explicitly after the job finishes, whether success or failure):
+
+```bash
+curl -sS -X POST "$SVCCTL_URL/release" \
+  -H "Authorization: Bearer $SVCCTL_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"service":"explainer"}'
+```
+
+**Notes.** edge-tts runs inside the container and needs outbound network; if unavailable, the fork falls back to a silent narration track as documented in Step 2. For the full OpenCode CLI workflow (Steps 1–5 above), continue using the local engine; the Hermes section is an additional remote-service path.
