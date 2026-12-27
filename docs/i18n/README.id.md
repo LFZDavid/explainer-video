@@ -16,9 +16,9 @@
 
 <br/>
 
-Pilih gaya Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO, Branch Education, dan lainnya. Tersedia **132 templat deterministik** berbasis `Three.js`, `WebGL`, dan `Canvas`, termasuk **32 templat untuk pengembang** yang membuat video peluncuran produk 3D, demo CLI, dan Shorts. Render video 1080p secara lokal dengan **Claude Code**, **Codex**, **Antigravity**, atau **Cursor**.
+Pilih gaya Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO, Branch Education, dan lainnya. Tersedia **133 templat deterministik** berbasis `Three.js`, `WebGL`, dan `Canvas`, termasuk **33 templat untuk pengembang** yang membuat video peluncuran produk 3D, demo CLI, dan Shorts. Render video 1080p secara lokal dengan **Claude Code**, **Codex**, **Antigravity**, atau **Cursor**.
 
-[Panduan Cepat](#quick-start) · [Panduan di X](https://x.com/AveryRunsAI/status/2129862667384897708) · [132 Gaya](#styles) · [FAQ](#faq) · [Komunitas](#community)
+[Panduan Cepat](#quick-start) · [Panduan di X](https://x.com/AveryRunsAI/status/2129862667384897708) · [133 Gaya](#styles) · [FAQ](#faq) · [Komunitas](#community)
 
 [**▶ Tonton dengan suara & coba 100+ gaya langsung ↗**](https://doorlessai.github.io/explainer-video/?lang=id)
 
@@ -247,13 +247,13 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 
 <a id="styles"></a>
 
-## Katalog Lengkap — 132 Gaya dalam 8 Koleksi
+## Katalog Lengkap — 133 Gaya dalam 8 Koleksi
 
 Setiap templat mendukung **`16:9`** dan **`9:16`** secara bawaan — klik koleksi di bawah untuk membuka pratinjau:
 
 <a id="01-product-launch"></a>
 <details>
-<summary><b>01 · Rilis Produk &amp; SaaS</b> &nbsp;<code>10 gaya</code> &nbsp;<sub>3D MacBook · Spatial Glass · Commit Skyline</sub></summary>
+<summary><b>01 · Rilis Produk &amp; SaaS</b> &nbsp;<code>11 gaya</code> &nbsp;<sub>3D MacBook · Spatial Glass · Commit Skyline</sub></summary>
 
 <br/>
 
@@ -327,6 +327,14 @@ Setiap templat mendukung **`16:9`** dan **`9:16`** secara bawaan — klik koleks
       <a href="../../styles/founder-mrr-milestone/STYLE.md"><b>Founder Revenue Milestone</b></a><br/>
       <sub>Follow the first subscription through a sapphire ledger to a five-figure monthly run rate.</sub>
     </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://doorlessai.github.io/explainer-video/?lang=id"><img src="https://doorlessai.github.io/explainer-video/cards/glb-3d-showcase.webp" width="100%" alt="Showcase Your Own 3D Model" /></a><br/>
+      <a href="../../styles/glb-3d-showcase/STYLE.md"><b>Showcase Your Own 3D Model</b></a><br/>
+      <sub>Drop a .glb file exported from Blender into the template. Show your model in studio lighting, keep its animation and render both landscape and portrait video.</sub>
+    </td>
+    <td width="50%"></td>
   </tr>
 </table>
 
@@ -1335,7 +1343,7 @@ Yes — MIT open-source with zero subscriptions. Every frame renders determinist
 <details open>
 <summary><b>How does it compare to AI video models (Sora/Runway) or Remotion/Manim?</b></summary>
 
-**AI video models** garble text, hallucinate numbers, and charge per retry. **Remotion & Manim** require building scenes from scratch. **`explainer-video`** equips your coding agent with 132 art-directed 3D & editorial worlds plus automated `readcheck` overlap QA — crisp typography, accurate data, and instant re-renders.
+**AI video models** garble text, hallucinate numbers, and charge per retry. **Remotion & Manim** require building scenes from scratch. **`explainer-video`** equips your coding agent with 133 art-directed 3D & editorial worlds plus automated `readcheck` overlap QA — crisp typography, accurate data, and instant re-renders.
 
 </details>
 
@@ -1356,7 +1364,7 @@ No. You pick a style ID and describe the topic; your agent writes the scene para
 <details>
 <summary><b>Does every style support both 16:9 horizontal and 9:16 vertical?</b></summary>
 
-Yes. All 132 templates support `16:9` (1920×1080) and `9:16` (1080×1920). The automated `readcheck` suite checks text bounds and collisions in both formats.
+Yes. All 133 templates support `16:9` (1920×1080) and `9:16` (1080×1920). The automated `readcheck` suite checks text bounds and collisions in both formats.
 
 </details>
 

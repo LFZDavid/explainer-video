@@ -12,6 +12,7 @@ Script / Topic / Audio
    │
    ├──► 2. Visual QA Gate (`core/render/readcheck.mjs`)
    │       ├─ Frame boundary check & pairwise text collision IoU
+   │       ├─ Projected 3D/GLB Box3 obstacle collision check (`registerObstacleRect`)
    │       └─ Pixel luminance & frame-to-frame motion delta verification
    │
    ├──► 3. Audio & Speech Pipeline (`core/audio/`)
@@ -39,6 +40,8 @@ const stage = new ExplainerStage({
   fps: 30,
   bgm: "bento_warm",
   narration: "Optional narration script for automatic TTS and subtitle alignment.",
+  // or one entry per line, each spoken at its own time:
+  // narration: [{ at: 0.2, text: "Every sentence becomes a point." }, { at: 5, text: "Close points mean similar text." }],
   chapters: [{ title: "01 · Embeddings", start: 0, end: 5 }],
   captions: [{ start: 0.2, end: 4.8, text: "Every sentence becomes a point in high-dimensional space." }],
   events: [{ t: 0.3, sfx: "whoosh" }, { t: 2.1, sfx: "pop" }],
