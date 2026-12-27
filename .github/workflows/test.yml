@@ -8,10 +8,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      # Suites 6 (headless readcheck across 132 styles) and 8 (browser QA +
-      # rendered trailer artifact) need Chrome / `npm run trailer`; they run
-      # in the nightly/manual heavy-tests.yml workflow instead.
-      EXPLAINER_TEST_SKIP: "6,8"
+      # Suites 5 (voice-offset Chromium render), 6 (headless readcheck across
+      # styles), 8 (browser QA + rendered trailer artifact) and 9 (GLB 3D
+      # readcheck) need Chrome / `npm run trailer`; they run in the
+      # nightly/manual heavy-tests.yml workflow instead.
+      EXPLAINER_TEST_SKIP: "5,6,8,9"
     steps:
       - uses: actions/checkout@v4
 
@@ -28,6 +29,6 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      # Lightweight suites 1-5 and 7 only (no Chrome, no trailer render).
+      # Lightweight suites 1-4 and 7 only (no Chrome, no trailer render).
       - name: Run lightweight test suites
         run: npm test
